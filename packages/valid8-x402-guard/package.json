@@ -1,5 +1,5 @@
 {
-  "name": "valid8-x402-guard",
+  "name": "valid8-guard",
   "version": "0.1.0",
   "description": "Drop-in x402 fetch guard that runs the Valid8 live precheck before every payment.",
   "license": "MIT",
@@ -26,7 +26,7 @@
   "homepage": "https://quicksilveralgo.com/valid8",
   "repository": {
     "type": "git",
-    "url": "https://github.com/TyFuGotchu/valid8-tools.git",
+    "url": "git+https://github.com/TyFuGotchu/valid8-tools.git",
     "directory": "packages/valid8-x402-guard"
   },
   "scripts": {

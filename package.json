@@ -9,8 +9,8 @@
     "packages/valid8-lint"
   ],
   "scripts": {
-    "build": "npm run build --workspace valid8-x402-guard",
-    "test": "npm run test --workspace valid8-x402-guard && npm run test --workspace valid8-lint",
+    "build": "npm run build --workspace valid8-guard",
+    "test": "npm run test --workspace valid8-guard && npm run test --workspace valid8-lint",
     "test:py": "cd packages/valid8-x402-guard-py && python -m unittest discover -s tests",
     "lint:example": "node packages/valid8-lint/bin/valid8.mjs lint --help"
   },

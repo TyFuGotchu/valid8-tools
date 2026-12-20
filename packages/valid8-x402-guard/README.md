@@ -1,4 +1,4 @@
-# valid8-x402-guard (TypeScript)
+# valid8-guard (TypeScript)
 
 Drop-in wrapper around x402 `fetch` that runs the live Valid8 precheck before every payment.
 
@@ -7,14 +7,14 @@ Valid8: https://quicksilveralgo.com/valid8
 ## Install
 
 ```bash
-npm install valid8-x402-guard
+npm install valid8-guard
 ```
 
 ## Use with x402 fetch
 
 ```ts
 import { wrapFetchWithPayment } from "@x402/fetch";
-import { withValid8Guard } from "valid8-x402-guard";
+import { withValid8Guard } from "valid8-guard";
 
 const paidFetch = wrapFetchWithPayment(fetch, client);
 
