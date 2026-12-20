@@ -1,0 +1,40 @@
+name: "Valid8 ERC-8004 registration lint"
+description: "Validate an ERC-8004 registration file, wallet proof fields, and the two-way /.well-known/agent-registration.json domain link."
+author: "TyFuGotchu"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Path or URL to the ERC-8004 registration JSON file."
+    required: true
+  agent-uri:
+    description: "Public agentURI URL when path is a local file. Enables the two-way domain link check."
+    required: false
+    default: ""
+  no-domain-link:
+    description: "Set to true to skip the /.well-known/agent-registration.json check."
+    required: false
+    default: "false"
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+    - shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_AGENT_URI: ${{ inputs.agent-uri }}
+        INPUT_NO_DOMAIN_LINK: ${{ inputs.no-domain-link }}
+      run: |
+        args=(lint "$INPUT_PATH")
+        if [ -n "$INPUT_AGENT_URI" ]; then
+          args+=(--agent-uri "$INPUT_AGENT_URI")
+        fi
+        if [ "$INPUT_NO_DOMAIN_LINK" = "true" ]; then
+          args+=(--no-domain-link)
+        fi
+        node "$GITHUB_ACTION_PATH/packages/valid8-lint/bin/valid8.mjs" "${args[@]}"

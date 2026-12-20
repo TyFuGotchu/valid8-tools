@@ -1,0 +1,18 @@
+name: Lint ERC-8004 registration
+
+on:
+  pull_request:
+    paths:
+      - "**/agent-registration.json"
+      - ".well-known/agent-registration.json"
+
+jobs:
+  valid8-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint registration file
+        uses: TyFuGotchu/valid8-tools@main
+        with:
+          path: ./.well-known/agent-registration.json
+          no-domain-link: "true"

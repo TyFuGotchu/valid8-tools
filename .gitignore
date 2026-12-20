@@ -1,0 +1,10 @@
+node_modules/
+packages/valid8-x402-guard/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+.env
+.DS_Store

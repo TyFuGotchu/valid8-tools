@@ -1,0 +1,35 @@
+{
+  "name": "valid8-lint",
+  "version": "0.1.0",
+  "description": "CLI linter for ERC-8004 agent registration files. npx valid8 lint <path-or-url>",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "valid8": "./bin/valid8.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "keywords": [
+    "erc-8004",
+    "x402",
+    "mcp",
+    "base",
+    "valid8",
+    "agent-registration"
+  ],
+  "homepage": "https://quicksilveralgo.com/valid8",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TyFuGotchu/valid8-tools.git",
+    "directory": "packages/valid8-lint"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

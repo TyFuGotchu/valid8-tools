@@ -1,0 +1,39 @@
+{
+  "name": "valid8-x402-guard",
+  "version": "0.1.0",
+  "description": "Drop-in x402 fetch guard that runs the Valid8 live precheck before every payment.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "erc-8004",
+    "x402",
+    "mcp",
+    "base",
+    "valid8"
+  ],
+  "homepage": "https://quicksilveralgo.com/valid8",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TyFuGotchu/valid8-tools.git",
+    "directory": "packages/valid8-x402-guard"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

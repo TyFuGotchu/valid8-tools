@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "valid8-x402-guard"
+version = "0.1.0"
+description = "Drop-in httpx guard that runs the Valid8 live precheck before every x402 payment."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = ["erc-8004", "x402", "mcp", "base", "valid8"]
+dependencies = []
+
+[project.optional-dependencies]
+httpx = ["httpx>=0.24"]
+
+[project.urls]
+Homepage = "https://quicksilveralgo.com/valid8"
+Repository = "https://github.com/TyFuGotchu/valid8-tools"
+
+[tool.setuptools.packages.find]
+include = ["valid8_x402_guard*"]
